@@ -6,11 +6,21 @@
     <%= render 'common/user_info' %>
   </div>
   <div class="x-body">
-    <div class="layui-btn-container">
-       <a href="<%= new_admin_book_path %>" class="layui-btn layui-btn-normal">
-        <i class="layui-icon layui-icon-add-1"></i> 添加绘本
-      </a>
-      <%= link_to "返回列表", :admin_books, class: "layui-btn layui-btn-primary" %>
+    <div class="layui-row">
+      <div class="layui-col-xs9">
+        <%= search_form_for(@q, url: :admin_books, :html => {class: :'layui-form layui-col-md12'}) do |f| %>
+          <div class="layui-input-inline">
+            <%= f.text_field :name_cont, class: :'layui-input', placeholder: "绘本名称" %>
+          </div>
+          <button class="layui-btn layui-bg-blue" lay-submit lay-filter="demo-table-search"><i class="layui-icon">&#xe615;</i>查询</button>
+          <%= link_to "重置", :admin_books, class: "layui-btn layui-btn-primary" %>
+        <% end %>
+      </div>
+      <div class="layui-col-3 text-right">
+        <a href="<%= new_admin_book_path %>" class="layui-btn layui-btn-normal">
+          <i class="layui-icon layui-icon-add-1"></i> 添加绘本
+        </a>
+      </div>
     </div>
 
     <table class="layui-table">
